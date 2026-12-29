@@ -1,7 +1,7 @@
 const experienceSummaries = {
   ecoPortal: {
-    en: "ecoPortal helps companies manage workplace health, safety, and environmental risks. Through configuration testing, I verify that workflows follow each client’s business rules and that each role has the right permissions.",
-    es: "ecoPortal es una plataforma de gestión de salud, seguridad laboral y medio ambiente. Realizo pruebas de configuración para verificar que los flujos de trabajo respeten las reglas de negocio de cada cliente y que cada rol tenga los permisos adecuados.",
+    en: "ecoPortal helps companies manage workplace health, safety, and environmental risks. Through configuration testing, I verify that workflows follow each client’s business rules, each role has the right permissions, and the whole process works as expected from start to finish.",
+    es: "ecoPortal es una plataforma de gestión de salud, seguridad laboral y medio ambiente. Realizo pruebas de configuración para verificar que los flujos de trabajo respeten las reglas de negocio de cada cliente, que cada rol tenga los permisos adecuados y que todo el proceso funcione como se espera de principio a fin.",
   },
   "ClickUp": {
     "en": "Performed QA for a SaaS platform for task management and collaboration, covering web, iOS, and Android. My work included requirements analysis, test case design and execution in TestRail, API testing with Postman, and validation of AI-powered agents. I worked closely with Product and Engineering to investigate bugs, verify fixes, and support product quality within an Agile team.",
