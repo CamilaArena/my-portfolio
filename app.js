@@ -1,4 +1,8 @@
 const experienceSummaries = {
+  ecoPortal: {
+    en: "I test forms, workflows, and permissions against each customer’s requirements. I check how different answers change the fields a user sees and which actions each role can perform.",
+    es: "Pruebo formularios, flujos de trabajo y permisos según los requerimientos de cada cliente. Verifico qué campos se muestran en función de las respuestas y qué acciones puede realizar cada usuario según su rol.",
+  },
   "ClickUp": {
     "en": "Performed QA for a SaaS platform for task management and collaboration, covering web, iOS, and Android. My work included requirements analysis, test case design and execution in TestRail, API testing with Postman, and validation of AI-powered agents. I worked closely with Product and Engineering to investigate bugs, verify fixes, and support product quality within an Agile team.",
     "es": "Realicé QA en una plataforma SaaS de gestión de tareas y colaboración, tanto en web como en iOS y Android. Mi trabajo abarcó análisis de requerimientos, diseño y ejecución de casos en TestRail, pruebas de API con Postman y validación de agentes de IA. Colaboré con Producto y Desarrollo en la investigación de bugs, la verificación de correcciones y el cuidado de la calidad del producto dentro de un equipo ágil."
@@ -10,7 +14,14 @@ const experienceSummaries = {
 };
 const jobs = [
   {
+    company: "ecoPortal",
+    role: "QA Analyst",
+    date: ["Jan 2027 – Present", "Ene 2027 – Actualidad"],
+  },
+  {
     company: "ClickUp",
+    role: "QA Engineer",
+    href: "clickup.html",
     date: ["Mar 2025 – Nov 2026", "Mar 2025 – Nov 2026"],
     en: [
       "Analyzed requirements and user stories, and reviewed Figma designs to identify expected behavior, test scenarios, edge cases, and potential risks.",
@@ -31,6 +42,8 @@ const jobs = [
   },
   {
     company: "RazorTech",
+    role: "QA Engineer",
+    href: "razor.html",
     date: ["Jun 2023 – Dec 2024", "Jun 2023 – Dic 2024"],
     en: [
       "Participated in discovery, analyzed requirements and user stories, and reviewed Figma designs to identify test scenarios for web and mobile applications.",
@@ -119,11 +132,31 @@ function setLanguage(lang) {
       "aria-label",
       lang === "en" ? "Main navigation" : "Navegación principal",
     );
-  document.querySelector("#jobs").innerHTML = jobs.filter(j => !document.body.dataset.company || j.company === document.body.dataset.company)
-    .map(
-      (j) =>
-        `<article class="job"><div><h3><a class="job-company-link" href="${j.company === "ClickUp" ? "clickup.html" : "razor.html"}">${j.company}<span aria-hidden="true"> ↗</span></a></h3><p class="role">QA Engineer</p><span class="date">${j.date[lang === "en" ? 0 : 1]}</span></div>${document.body.dataset.company ? `<ul>${j[lang].map((item) => `<li>${item}</li>`).join("")}</ul>` : `<p class="job-summary">${experienceSummaries[j.company][lang]}</p>`}</article>`,
-    )
+  const cv = document.querySelector("#cv-download");
+  if (cv) {
+    cv.href = lang === "es" ? "Camila-Arena-CV-ES.pdf" : "Camila-Arena-CV.pdf";
+    cv.hreflang = lang;
+  }
+
+  const company = document.body.dataset.company;
+  document.querySelector("#jobs").innerHTML = jobs
+    .filter((job) => !company || job.company === company)
+    .map((job) => {
+      const heading = job.href
+        ? `<a class="job-company-link" href="${job.href}">${job.company}<span aria-hidden="true"> ↗</span></a>`
+        : job.company;
+      const description = company && job[lang]
+        ? `<ul>${job[lang].map((item) => `<li>${item}</li>`).join("")}</ul>`
+        : `<p class="job-summary">${experienceSummaries[job.company][lang]}</p>`;
+      return `<article class="job">
+        <div>
+          <h3>${heading}</h3>
+          <p class="role">${job.role}</p>
+          <span class="date">${job.date[lang === "en" ? 0 : 1]}</span>
+        </div>
+        ${description}
+      </article>`;
+    })
     .join("");
   if (document.querySelector("#skills")) document.querySelector("#skills").innerHTML = skills[lang]
     .map((s) => `<div class="skill-row"><h3>${s[0]}</h3><p>${s[1]}</p></div>`)
