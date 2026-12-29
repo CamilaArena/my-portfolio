@@ -1,7 +1,7 @@
 const experienceSummaries = {
   ecoPortal: {
-    en: "I test forms, workflows, and permissions against each customer’s requirements. I check how different answers change the fields a user sees and which actions each role can perform.",
-    es: "Pruebo formularios, flujos de trabajo y permisos según los requerimientos de cada cliente. Verifico qué campos se muestran en función de las respuestas y qué acciones puede realizar cada usuario según su rol.",
+    en: "I analyze each client’s business requirements and turn them into test scenarios. Through configuration testing, I verify that workflows follow the client’s business rules and that each role has the right permissions. When something behaves unexpectedly, I investigate whether it’s a configuration issue or a software defect.",
+    es: "Analizo los requerimientos de cada cliente y los traduzco en escenarios de prueba. Realizo pruebas de configuración para verificar que los flujos de trabajo respeten las reglas de negocio y que cada rol tenga los permisos adecuados. Cuando algo no funciona como se espera, investigo si se debe a un error de configuración o a un defecto del software.",
   },
   "ClickUp": {
     "en": "Performed QA for a SaaS platform for task management and collaboration, covering web, iOS, and Android. My work included requirements analysis, test case design and execution in TestRail, API testing with Postman, and validation of AI-powered agents. I worked closely with Product and Engineering to investigate bugs, verify fixes, and support product quality within an Agile team.",
